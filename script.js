@@ -287,3 +287,174 @@ if (contactForm) {
     return phoneRegex.test(phone.replace(/[-\s]/g, ""));
   }
 }
+
+// Form Validation and Submission
+document.addEventListener("DOMContentLoaded", () => {
+  const contactForm = document.getElementById("contactForm");
+  const successMessage = document.getElementById("successMessage");
+
+  if (contactForm) {
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      // Clear previous errors
+      clearErrors();
+
+      // Validate form
+      let isValid = true;
+      const formData = {
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        whatsapp: document.getElementById("whatsapp").value.trim(),
+        service: document.getElementById("service").value,
+        message: document.getElementById("message").value.trim(),
+      };
+
+      // Validate name
+      if (formData.name === "") {
+        showError("name", "Nama harus diisi");
+        isValid = false;
+      } else if (formData.name.length < 3) {
+        showError("name", "Nama minimal 3 karakter");
+        isValid = false;
+      }
+
+      // Validate email
+      if (formData.email === "") {
+        showError("email", "Email harus diisi");
+        isValid = false;
+      } else if (!isValidEmail(formData.email)) {
+        showError("email", "Format email tidak valid");
+        isValid = false;
+      }
+
+      // Validate WhatsApp
+      if (formData.whatsapp === "") {
+        showError("whatsapp", "Nomor WhatsApp harus diisi");
+        isValid = false;
+      } else if (!isValidPhone(formData.whatsapp)) {
+        showError("whatsapp", "Format nomor tidak valid");
+        isValid = false;
+      }
+
+      // Validate service
+      if (formData.service === "") {
+        showError("service", "Pilih salah satu layanan");
+        isValid = false;
+      }
+
+      // Validate message
+      if (formData.message === "") {
+        showError("message", "Pesan harus diisi");
+        isValid = false;
+      } else if (formData.message.length < 10) {
+        showError("message", "Pesan minimal 10 karakter");
+        isValid = false;
+      }
+
+      if (isValid) {
+        // Show success message
+        contactForm.style.display = "none";
+        successMessage.style.display = "block";
+
+        // Log form data (in production, send to server)
+        console.log("[v0] Form submitted:", formData);
+
+        // Optional: Send to WhatsApp
+        setTimeout(() => {
+          const whatsappMessage = `Halo Phenyiel,%0A%0ANama: ${formData.name}%0AEmail: ${formData.email}%0ALayanan: ${formData.service}%0A%0APesan:%0A${formData.message}`;
+          window.open(
+            `https://wa.me/6281234567890?text=${whatsappMessage}`,
+            "_blank"
+          );
+        }, 1500);
+
+        // Reset form after 5 seconds
+        setTimeout(() => {
+          contactForm.reset();
+          contactForm.style.display = "flex";
+          successMessage.style.display = "none";
+        }, 5000);
+      }
+    });
+  }
+
+  // Helper functions
+  function showError(fieldId, message) {
+    const field = document.getElementById(fieldId);
+    const errorElement = document.getElementById(fieldId + "Error");
+
+    if (field && errorElement) {
+      field.classList.add("error");
+      errorElement.textContent = message;
+      errorElement.classList.add("active");
+    }
+  }
+
+  function clearErrors() {
+    const errorMessages = document.querySelectorAll(".error-message");
+    const errorFields = document.querySelectorAll(".error");
+
+    errorMessages.forEach((error) => {
+      error.classList.remove("active");
+      error.textContent = "";
+    });
+
+    errorFields.forEach((field) => {
+      field.classList.remove("error");
+    });
+  }
+
+  function isValidEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  }
+
+  function isValidPhone(phone) {
+    const phoneRegex = /^(\+62|62|0)[0-9]{9,13}$/;
+    return phoneRegex.test(phone.replace(/\s/g, ""));
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", function (e) {
+      const href = this.getAttribute("href");
+      if (href !== "#") {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }
+      }
+    });
+  });
+
+  // Scroll animations
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: "0px 0px -50px 0px",
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = "1";
+        entry.target.style.transform = "translateY(0)";
+      }
+    });
+  }, observerOptions);
+
+  // Observe animated elements
+  const animatedElements = document.querySelectorAll(
+    ".contact-card, .trust-item, .chat-bubble"
+  );
+  animatedElements.forEach((el) => {
+    el.style.opacity = "0";
+    el.style.transform = "translateY(30px)";
+    el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+    observer.observe(el);
+  });
+});
