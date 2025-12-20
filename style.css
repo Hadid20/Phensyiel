@@ -13,7 +13,7 @@
     --color-bg: #ffffff;
     --color-bg-light: #f9fafb;
     --color-bg-dark: #111827;
-    --color-text: #111827;
+    --color-text: white;
     --color-text-light: #6b7280;
     --color-text-muted: #9ca3af;
     --color-border: #e5e7eb;
@@ -203,7 +203,9 @@ body {
 /* Hero Section */
 .hero {
     padding: 120px 0 80px;
-    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    /* background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); */
+    background: radial-gradient(circle, rgba(92, 225, 230, 1) 0%, rgba(0, 121, 167, 1) 100%);
+    color: white;
 }
 
 .hero-content {
@@ -251,6 +253,7 @@ body {
     font-weight: 800;
     line-height: 1.1;
     margin-bottom: 24px;
+    /* color: white; */
     color: var(--color-text);
 }
 

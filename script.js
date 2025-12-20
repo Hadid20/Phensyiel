@@ -232,7 +232,7 @@ if (contactForm) {
       // Optional: Redirect to WhatsApp
       setTimeout(() => {
         const waMessage = encodeURIComponent(
-          `Halo Phenyiel!\n\nNama: ${name}\nEmail: ${email}\nLayanan: ${service}\n\nPesan: ${message}`
+          `Halo Phensyiel!\n\nNama: ${name}\nEmail: ${email}\nLayanan: ${service}\n\nPesan: ${message}`
         );
         window.open(`https://wa.me/6281234567890?text=${waMessage}`, "_blank");
       }, 1500);
@@ -362,7 +362,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Optional: Send to WhatsApp
         setTimeout(() => {
-          const whatsappMessage = `Halo Phenyiel,%0A%0ANama: ${formData.name}%0AEmail: ${formData.email}%0ALayanan: ${formData.service}%0A%0APesan:%0A${formData.message}`;
+          const whatsappMessage = `Halo Phensyiel,%0A%0ANama: ${formData.name}%0AEmail: ${formData.email}%0ALayanan: ${formData.service}%0A%0APesan:%0A${formData.message}`;
           window.open(
             `https://wa.me/6281234567890?text=${whatsappMessage}`,
             "_blank"
