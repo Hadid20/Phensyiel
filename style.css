@@ -1298,7 +1298,7 @@ body {
 /* Hero Service Section */
 .hero-service {
     padding: 120px 0 80px;
-    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    background: var(--gradient-2-cokelat-cricle);
 }
 
 .hero-service-content {
@@ -1568,6 +1568,7 @@ body {
     border-radius: 20px;
     max-width: 1000px;
     margin: 0 auto;
+
 }
 
 .features-highlight h3 {
@@ -1576,6 +1577,18 @@ body {
     margin-bottom: 32px;
     text-align: center;
     color: var(--color-text);
+}
+
+.text-h3 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 32px;
+    text-align: center;
+    color: var(--color-text);
+}
+
+.detail-pack {
+    padding-top: 43px;
 }
 
 .highlight-grid {
@@ -1655,7 +1668,8 @@ body {
 .why-service-icon {
     width: 64px;
     height: 64px;
-    background: linear-gradient(135deg, var(--color-accent) 0%, #10b981 100%);
+    /* background: linear-gradient(135deg, var(--color-accent) 0%, #10b981 100%); */
+    background: var(--gradient-2-pink);
     border-radius: 12px;
     display: flex;
     align-items: center;
