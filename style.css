@@ -269,7 +269,7 @@ body {
 .hero-subtitle {
     font-size: 20px;
     line-height: 1.6;
-    color: var(--color-text-muted);
+    color: var(--color-text-white);
     margin-bottom: 40px;
 }
 
@@ -801,7 +801,8 @@ body {
 /* Hero About Section */
 .hero-about {
     padding: 120px 0 80px;
-    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    /* background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); */
+    background: var(--gradient-2-pink);
     position: relative;
     overflow: hidden;
 }
@@ -2131,12 +2132,7 @@ body {
 }
 
 
-.hero-subtitle {
-    font-size: 1.25rem;
-    color: var(--color-text-light);
-    margin-bottom: 30px;
-    line-height: 1.6;
-}
+
 
 .hero-features {
     display: flex;
