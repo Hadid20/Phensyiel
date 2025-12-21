@@ -2180,7 +2180,7 @@ body {
 /* Contact Info Section */
 .contact-info {
     padding: 80px 0;
-    background: var(--color-bg);
+    /* background: var(--color-bg); */
 }
 
 .section-title {
