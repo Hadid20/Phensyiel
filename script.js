@@ -37,7 +37,44 @@ navLinks.forEach((link) => {
     navMenu.classList.remove("active");
   });
 });
+document.getElementById("waForm").addEventListener("submit", function (e) {
+  e.preventDefault();
 
+  // Ambil data dari form
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const whatsapp = document.getElementById("whatsapp").value.trim();
+  const service = document.getElementById("service").value;
+  const message = document.getElementById("message").value.trim();
+
+  // Nomor WhatsApp tujuan (GANTI)
+  const targetWA = "6288287463351"; // tanpa +
+
+  // Label layanan
+  const serviceLabel = {
+    desain: "Jasa Desain",
+    website: "Jasa Pembuatan Website",
+    both: "Konsultasi",
+    other: "Lainnya",
+  };
+
+  // Format pesan
+  const text = `Halo, saya ingin menghubungi Anda. 
+
+
+Nama Lengkap: ${name}
+Email: ${email}
+No WhatsApp: ${whatsapp}
+Pilihan Layanan: ${serviceLabel[service]}
+
+Pesan:
+${message}
+`;
+
+  // Encode & redirect ke WhatsApp
+  const waUrl = `https://wa.me/${targetWA}?text=${encodeURIComponent(text)}`;
+  window.open(waUrl, "_blank");
+});
 // Testimonials Slider
 const testimonialsContainer = document.getElementById("testimonialsContainer");
 const testimonialCards =
@@ -458,3 +495,22 @@ document.addEventListener("DOMContentLoaded", () => {
     observer.observe(el);
   });
 });
+
+// send to wa
+// document.addEventListener("DOMContentLoaded", function () {
+//   console.log("DOM READY");
+
+//   const form = document.getElementById("waForm");
+//   if (!form) {
+//     console.error("Form waForm TIDAK ditemukan");
+//     return;
+//   }
+
+//   form.addEventListener("submit", function (e) {
+//     e.preventDefault();
+//     console.log("FORM SUBMIT TERDETEKSI");
+
+//     const waUrl = "https://wa.me/6281234567890?text=Test%20berhasil";
+//     window.open(waUrl, "_blank");
+//   });
+// });
