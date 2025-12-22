@@ -469,6 +469,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  
   // Scroll animations
   const observerOptions = {
     threshold: 0.1,
